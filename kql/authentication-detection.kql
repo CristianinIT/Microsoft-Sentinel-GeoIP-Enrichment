@@ -1,0 +1,7 @@
+SecurityEvent
+| where TimeGenerated > ago(5h)
+| where EventID in (4624, 4625)
+| extend SourceIP = tostring(IpAddress)
+| where isnotempty(SourceIP) and SourceIP != "-"
+| project TimeGenerated, EventID, Computer, Account, SourceIP
+| order by TimeGenerated desc
