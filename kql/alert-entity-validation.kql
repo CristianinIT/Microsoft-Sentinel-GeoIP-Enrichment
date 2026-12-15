@@ -1,0 +1,6 @@
+SecurityAlert
+| where TimeGenerated > ago(24h)
+| where AlertName contains "GeoIP"
+| extend EntityCount = array_length(parse_json(Entities))
+| project TimeGenerated, AlertName, SystemAlertId, EntityCount, Entities
+| order by TimeGenerated desc
