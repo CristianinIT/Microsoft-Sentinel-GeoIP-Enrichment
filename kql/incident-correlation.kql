@@ -1,0 +1,24 @@
+ // Microsoft Sentinel Incident to Alert IP Correlation
+ // Replace 123 with a valid Sentinel incident number for testing.
+
+let TargetIncidentNumber = 123;
+
+let IncidentAlerts =
+    SecurityIncident
+    | where TimeGenerated > ago(14d)
+    | summarize arg_max(TimeGenerated, *) by IncidentNumber
+    | where IncidentNumber == TargetIncidentNumber
+    | mv-expand LinkedAlertId = AlertIds to typeof(string)
+    | project IncidentNumber, LinkedAlertId;
+
+IncidentAlerts
+| join kind=inner (
+    SecurityAlert
+    | where TimeGenerated > ago(14d)
+    | project SystemAlertId, AlertName, Entities
+) on $left.LinkedAlertId == $right.SystemAlertId
+| mv-expand Entity = parse_json(Entities)
+| where tostring(Entity.Type) =~ "ip"
+| extend SourceIP = tostring(Entity.Address)
+| where isnotempty(SourceIP)
+| project IncidentNumber, AlertName, SourceIP, LinkedAlertId
