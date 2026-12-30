@@ -186,6 +186,52 @@ This project strengthened my practical experience in:
 
 The most important lesson was understanding that successful automation requires more than executing a workflow. It also requires validating the accuracy of the data being processed and ensuring investigation findings are associated with the correct security incident.
 
+## Project Screenshots
+
+The following screenshots demonstrate the successful implementation and validation of the Microsoft Sentinel GeoIP enrichment workflow.
+
+### 1. Security Event Collection
+
+Windows authentication telemetry successfully ingested into Microsoft Sentinel.
+
+![Windows Security Event Collection](screenshots/01-security-event-ingestion.webp)
+
+### 2. Sentinel IP Entity Mapping
+
+Configured the analytics rule to map the SourceIP field as an IP address entity.
+
+![Microsoft Sentinel IP Entity Mapping](screenshots/02-entity-mapping.webp)
+
+### 3. Alert Entity Validation
+
+Verified that the generated security alert contained one mapped IP entity.
+
+![Security Alert Entity Validation](screenshots/03-alert-validation.webp)
+
+### 4. Incident-to-Alert Correlation
+
+Implemented KQL correlation between SecurityIncident and SecurityAlert to retrieve evidence belonging to the selected incident.
+
+![Incident-to-Alert Correlation](screenshots/04-incident-correlation.webp)
+
+### 5. Azure Logic Apps Workflow
+
+Configured the incident enrichment workflow using Microsoft Sentinel, Log Analytics queries, an external GeoIP lookup, and conditional incident commenting.
+
+![Azure Logic Apps Workflow](screenshots/05-logic-app-workflow.webp)
+
+### 6. Successful Logic App Execution
+
+Validated that the incident specific GeoIP enrichment workflow executed successfully.
+
+![Successful Logic App Execution](screenshots/07-logic-app-run-results.webp)
+
+### 7. Enriched Security Incident
+
+Confirmed that the Logic App added the geographic information and associated IP address to the correct security incident.
+
+![Final GeoIP Incident Comment](screenshots/08-incident-comment.webp)
+
 ## Project Outcome
 
 Successfully designed and implemented a Microsoft Azure security automation proof of concept that demonstrates how security telemetry, incident correlation, external intelligence, and automated workflows can work together to support more efficient security investigations.
