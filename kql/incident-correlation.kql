@@ -1,6 +1,7 @@
  // Microsoft Sentinel Incident to Alert IP Correlation
  // Replace 123 with a valid Sentinel incident number for testing.
-
+ // Remove all blank lines before running
+ 
 let TargetIncidentNumber = 123;
 
 let IncidentAlerts =
