@@ -232,6 +232,14 @@ Confirmed that the Logic App added the geographic information and associated IP 
 
 ![Final GeoIP Incident Comment](screenshots/08-incident-comment.png)
 
+## Project Documentation
+
+- [Solution Architecture](docs/architecture.md)
+- [Implementation Guide](docs/implementation.md)
+- [Troubleshooting and Lessons Learned](docs/troubleshooting.md)
+- [KQL Queries](kql/)
+- [Project Screenshots](screenshots/)
+
 ## Project Outcome
 
 Successfully designed and implemented a Microsoft Azure security automation proof of concept that demonstrates how security telemetry, incident correlation, external intelligence, and automated workflows can work together to support more efficient security investigations.
