@@ -194,43 +194,43 @@ The following screenshots demonstrate the successful implementation and validati
 
 Windows authentication telemetry successfully ingested into Microsoft Sentinel.
 
-![Windows Security Event Collection](screenshots/01-security-event-ingestion.webp)
+![Windows Security Event Collection](screenshots/01-security-event-ingestion.png)
 
 ### 2. Sentinel IP Entity Mapping
 
 Configured the analytics rule to map the SourceIP field as an IP address entity.
 
-![Microsoft Sentinel IP Entity Mapping](screenshots/02-entity-mapping.webp)
+![Microsoft Sentinel IP Entity Mapping](screenshots/02-entity-mapping.png)
 
 ### 3. Alert Entity Validation
 
 Verified that the generated security alert contained one mapped IP entity.
 
-![Security Alert Entity Validation](screenshots/03-alert-validation.webp)
+![Security Alert Entity Validation](screenshots/03-alert-validation.png)
 
 ### 4. Incident-to-Alert Correlation
 
 Implemented KQL correlation between SecurityIncident and SecurityAlert to retrieve evidence belonging to the selected incident.
 
-![Incident-to-Alert Correlation](screenshots/04-incident-correlation.webp)
+![Incident-to-Alert Correlation](screenshots/04-incident-correlation.png)
 
 ### 5. Azure Logic Apps Workflow
 
 Configured the incident enrichment workflow using Microsoft Sentinel, Log Analytics queries, an external GeoIP lookup, and conditional incident commenting.
 
-![Azure Logic Apps Workflow](screenshots/05-logic-app-workflow.webp)
+![Azure Logic Apps Workflow](screenshots/05-logic-app-workflow.png)
 
 ### 6. Successful Logic App Execution
 
 Validated that the incident specific GeoIP enrichment workflow executed successfully.
 
-![Successful Logic App Execution](screenshots/07-logic-app-run-results.webp)
+![Successful Logic App Execution](screenshots/07-logic-app-run-results.png)
 
 ### 7. Enriched Security Incident
 
 Confirmed that the Logic App added the geographic information and associated IP address to the correct security incident.
 
-![Final GeoIP Incident Comment](screenshots/08-incident-comment.webp)
+![Final GeoIP Incident Comment](screenshots/08-incident-comment.png)
 
 ## Project Outcome
 
